@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "id": "store-support",
+  "name": "Store support",
+  "version": "1.0.0",
+  "description": "For shop teams: product descriptions, upsell copy, review replies and comment moderation advice. Suggestions only; nothing is saved or published.",
+  "skills": [
+    {
+      "name": "product-copy",
+      "description": "Writes product descriptions and upsell copy.",
+      "content": "# Product copy\n\nCall `abilityhub/generate-product-description` with the product ID (or details), then `abilityhub/generate-upsell-copy` for related items."
+    },
+    {
+      "name": "customer-replies",
+      "description": "Drafts replies to reviews and flags comments for moderation.",
+      "content": "# Customer replies\n\nUse `abilityhub/write-review-response` for reviews and `abilityhub/moderate-comment` to get a verdict. Never change a comment's status yourself."
+    }
+  ],
+  "abilities": [
+    {
+      "name": "abilityhub/generate-product-description",
+      "tier": "read",
+      "pin": true
+    },
+    {
+      "name": "abilityhub/generate-upsell-copy",
+      "tier": "read",
+      "pin": false
+    },
+    {
+      "name": "abilityhub/write-review-response",
+      "tier": "read",
+      "pin": true
+    },
+    {
+      "name": "abilityhub/moderate-comment",
+      "tier": "read",
+      "pin": false
+    }
+  ],
+  "tests": [
+    {
+      "prompt": "Write a description for our ceramic mug.",
+      "expected_tool_calls": [
+        {
+          "ability": "abilityhub/generate-product-description",
+          "input": {
+            "details": {
+              "name": "Ceramic mug"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Reply to this 2-star review: arrived late.",
+      "expected_tool_calls": [
+        {
+          "ability": "abilityhub/write-review-response",
+          "input": {
+            "review_text": "Arrived late.",
+            "rating": 2
+          }
+        }
+      ]
+    }
+  ]
+}

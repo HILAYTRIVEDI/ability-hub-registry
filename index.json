@@ -1,0 +1,96 @@
+{
+  "format_version": 1,
+  "updated": "2026-12-07",
+  "entries": [
+    {
+      "slug": "editorial-assistant",
+      "type": "skill-pack",
+      "name": "Editorial assistant",
+      "version": "1.0.0",
+      "description": "Summaries, meta descriptions, tone and internal links for editors.",
+      "abilities": [
+        "abilityhub/summarise-post",
+        "abilityhub/generate-meta-description",
+        "abilityhub/suggest-internal-links",
+        "abilityhub/rewrite-tone"
+      ],
+      "package": {
+        "url": "https://raw.githubusercontent.com/HILAYTRIVEDI/ability-hub-registry/main/packs/editorial-assistant.json",
+        "sha256": "d83cd195d7fd8bad1f78134814345417c1c6195c4aee4c9c87628720464d83d6"
+      },
+      "review": {
+        "reviewer": "Hilay Trivedi (rtCamp)",
+        "date": "2026-12-07"
+      }
+    },
+    {
+      "slug": "store-support",
+      "type": "skill-pack",
+      "name": "Store support",
+      "version": "1.0.0",
+      "description": "Product copy, upsells, review replies and moderation advice for shop teams.",
+      "abilities": [
+        "abilityhub/generate-product-description",
+        "abilityhub/generate-upsell-copy",
+        "abilityhub/write-review-response",
+        "abilityhub/moderate-comment"
+      ],
+      "package": {
+        "url": "https://raw.githubusercontent.com/HILAYTRIVEDI/ability-hub-registry/main/packs/store-support.json",
+        "sha256": "8fc00d39bd7499aa30b4c2dae0212b49191439bae8a5ddf3b02db497cc95fd08"
+      },
+      "review": {
+        "reviewer": "Hilay Trivedi (rtCamp)",
+        "date": "2026-12-07"
+      }
+    },
+    {
+      "slug": "developer-toolkit",
+      "type": "skill-pack",
+      "name": "Developer toolkit",
+      "version": "1.0.0",
+      "description": "PHP error explanations, hook docs, block patterns and media suggestions.",
+      "abilities": [
+        "abilityhub/explain-php-error",
+        "abilityhub/write-wp-hook-docs",
+        "abilityhub/generate-block-pattern",
+        "abilityhub/generate-alt-text",
+        "abilityhub/suggest-image-filename"
+      ],
+      "package": {
+        "url": "https://raw.githubusercontent.com/HILAYTRIVEDI/ability-hub-registry/main/packs/developer-toolkit.json",
+        "sha256": "0150572614dce8dc90b88e92a94783bfa688a074018c493dc3faadb21c16e5ac"
+      },
+      "review": {
+        "reviewer": "Hilay Trivedi (rtCamp)",
+        "date": "2026-12-07"
+      }
+    },
+    {
+      "slug": "ai",
+      "type": "plugin",
+      "name": "AI (WordPress.org)",
+      "version": "1.5.0",
+      "description": "WordPress.org's official AI plugin: opt-in AI experiments registered as abilities. AbilityHub marks the ones that duplicate its own and lets you choose.",
+      "plugin_file": "ai/ai.php",
+      "abilities": [
+        "ai/meta-description",
+        "ai/summarization",
+        "ai/alt-text-generation",
+        "ai/content-translation",
+        "ai/comment-analysis",
+        "ai/suggest-reply",
+        "ai/excerpt-generation",
+        "ai/title-generation"
+      ],
+      "package": {
+        "url": "https://downloads.wordpress.org/plugin/ai.1.5.0.zip",
+        "sha256": "fcc96de00c05a6990f24b4a1406144d67c88cda2cb2664e8f05eaa38e514fdef"
+      },
+      "review": {
+        "reviewer": "Hilay Trivedi (rtCamp)",
+        "date": "2026-12-07"
+      }
+    }
+  ]
+}

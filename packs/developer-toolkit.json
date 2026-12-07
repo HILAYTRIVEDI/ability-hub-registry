@@ -1,0 +1,70 @@
+{
+  "format_version": 1,
+  "id": "developer-toolkit",
+  "name": "Developer toolkit",
+  "version": "1.0.0",
+  "description": "For site developers: explain PHP errors, document hooks, generate block patterns and media suggestions.",
+  "skills": [
+    {
+      "name": "debug-and-document",
+      "description": "Explains a PHP error and writes hook docs.",
+      "content": "# Debug and document\n\nPaste the error into `abilityhub/explain-php-error`. For new hooks, call `abilityhub/write-wp-hook-docs` with the code."
+    },
+    {
+      "name": "layout-and-media",
+      "description": "Generates block patterns and image alt text.",
+      "content": "# Layout and media\n\nUse `abilityhub/generate-block-pattern` for a described layout, and `abilityhub/generate-alt-text` or `abilityhub/suggest-image-filename` for images."
+    }
+  ],
+  "abilities": [
+    {
+      "name": "abilityhub/explain-php-error",
+      "tier": "read",
+      "pin": true
+    },
+    {
+      "name": "abilityhub/write-wp-hook-docs",
+      "tier": "read",
+      "pin": false
+    },
+    {
+      "name": "abilityhub/generate-block-pattern",
+      "tier": "read",
+      "pin": true
+    },
+    {
+      "name": "abilityhub/generate-alt-text",
+      "tier": "read",
+      "pin": false
+    },
+    {
+      "name": "abilityhub/suggest-image-filename",
+      "tier": "read",
+      "pin": false
+    }
+  ],
+  "tests": [
+    {
+      "prompt": "What does 'Undefined array key title' mean?",
+      "expected_tool_calls": [
+        {
+          "ability": "abilityhub/explain-php-error",
+          "input": {
+            "error_message": "Undefined array key \"title\""
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Make a three-column features section.",
+      "expected_tool_calls": [
+        {
+          "ability": "abilityhub/generate-block-pattern",
+          "input": {
+            "description": "Three-column features section"
+          }
+        }
+      ]
+    }
+  ]
+}

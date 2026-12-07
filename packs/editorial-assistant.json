@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "id": "editorial-assistant",
+  "name": "Editorial assistant",
+  "version": "1.0.0",
+  "description": "Helps editors summarise posts, write meta descriptions, adjust tone and add internal links. Every ability is read-only: it suggests, it never publishes.",
+  "skills": [
+    {
+      "name": "summarise-and-describe",
+      "description": "Summarises a post and drafts its SEO meta description.",
+      "content": "# Summarise and describe\n\n1. Call `abilityhub/summarise-post` with the post ID and length `short`.\n2. Call `abilityhub/generate-meta-description` with the same post ID.\n3. Show both to the editor. Do not change the post."
+    },
+    {
+      "name": "link-and-polish",
+      "description": "Suggests internal links and rewrites a paragraph in the house tone.",
+      "content": "# Link and polish\n\nUse `abilityhub/suggest-internal-links` for the post, then `abilityhub/rewrite-tone` with tone `friendly` for any paragraph the editor pastes."
+    }
+  ],
+  "abilities": [
+    {
+      "name": "abilityhub/summarise-post",
+      "tier": "read",
+      "pin": true
+    },
+    {
+      "name": "abilityhub/generate-meta-description",
+      "tier": "read",
+      "pin": true
+    },
+    {
+      "name": "abilityhub/suggest-internal-links",
+      "tier": "read",
+      "pin": false
+    },
+    {
+      "name": "abilityhub/rewrite-tone",
+      "tier": "read",
+      "pin": false
+    }
+  ],
+  "tests": [
+    {
+      "prompt": "Summarise post 12 in two sentences.",
+      "expected_tool_calls": [
+        {
+          "ability": "abilityhub/summarise-post",
+          "input": {
+            "post_id": 12,
+            "length": "short"
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Write a meta description for post 12.",
+      "expected_tool_calls": [
+        {
+          "ability": "abilityhub/generate-meta-description",
+          "input": {
+            "post_id": 12
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Which posts should post 12 link to?",
+      "expected_tool_calls": [
+        {
+          "ability": "abilityhub/suggest-internal-links",
+          "input": {
+            "post_id": 12
+          }
+        }
+      ]
+    }
+  ]
+}
